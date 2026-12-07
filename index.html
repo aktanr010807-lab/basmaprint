@@ -82,25 +82,12 @@
   .ic.tg{background:#27a7e7}.ic.wa{background:#25d366}.ic.ig{background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)}.ic.th{background:#111}.ic.site{background:var(--blue)}.ic.bot{background:var(--orange)}
 
   .prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .prices .p:last-child:nth-child(odd){grid-column:1/-1}
   .p{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:14px}
   .p b{display:block;font-family:Unbounded;font-weight:900;font-size:24px}
   .p span{font-size:13px;font-weight:700;opacity:.7}
   .p.free{background:var(--orange);color:#fff}
   .p.free span{opacity:.9}
-  .p.disc{font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
-  .p.disc b{font-size:15px;line-height:1.15;margin-bottom:6px}
-  .p.disc:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-
-  /* discount dialog */
-  dialog{margin:auto;width:calc(100% - 32px);max-width:360px;border:2.5px solid var(--ink);border-radius:var(--r);padding:22px 20px 20px;background:var(--cream);color:var(--ink);box-shadow:0 6px 0 var(--ink)}
-  dialog::backdrop{background:rgba(11,31,75,.6)}
-  dialog h3{font-family:Unbounded;font-weight:900;font-size:20px;margin-bottom:8px;padding-right:36px}
-  dialog p{font-size:14px;line-height:1.45;font-weight:600;opacity:.8}
-  .tiers{display:grid;gap:8px;margin:16px 0}
-  .tier{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;font-weight:800}
-  .tier b{font-family:Unbounded;font-weight:900;font-size:20px;color:var(--orange)}
-  .x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:800 18px/1 Manrope,sans-serif;cursor:pointer}
-  dialog{position:fixed}
   .note{margin:12px 4px 0;font-size:14px;line-height:1.45;font-weight:600}
 
   .places{display:grid;gap:10px}
@@ -120,7 +107,7 @@
 
   /* ===== desktop ===== */
   @media (hover:hover){
-    .btn:hover,a.place:hover,.p.disc:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+    .btn:hover,a.place:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
   }
   @media (min-width:900px){
     :root{--pad:max(48px,calc((100% - 1120px)/2))}
@@ -204,7 +191,6 @@
       <div class="p"><b>10 сом</b><span data-i18n="pPrint">печать, 1 страница</span></div>
       <div class="p"><b>10 сом</b><span data-i18n="pCopy">ксерокопия</span></div>
       <div class="p"><b>15 сом</b><span data-i18n="pScan">скан документа</span></div>
-      <button type="button" class="p free disc" id="discBtn" aria-haspopup="dialog"><b data-i18n="dB">Динамическая скидка</b><span data-i18n="dS">до −20% · подробнее ›</span></button>
     </div>
     <p class="note" data-i18n="note">Пока только чёрно-белая печать. Оплата по&nbsp;QR (ELQR) — из любого банка, без комиссии.</p>
 
@@ -216,18 +202,6 @@
     </div>
     </section>
   </main>
-
-  <dialog id="disc" aria-labelledby="discTitle">
-    <button type="button" class="x" id="discClose" aria-label="Закрыть">×</button>
-    <h3 id="discTitle" data-i18n="dB">Динамическая скидка</h3>
-    <p data-i18n="dIntro">Скидка зависит от количества страниц в заказе:</p>
-    <div class="tiers">
-      <div class="tier"><span data-i18n="t1">до 10 страниц</span><b>−10%</b></div>
-      <div class="tier"><span data-i18n="t2">до 20 страниц</span><b>−15%</b></div>
-      <div class="tier"><span data-i18n="t3">до 30 страниц</span><b>−20%</b></div>
-    </div>
-    <p data-i18n="dAuto">Скидка считается автоматически при оплате.</p>
-  </dialog>
 
   <footer><img src="logo.png" alt="BASMA PRINT">© BASMA PRINT · Бишкек</footer>
 </div>
@@ -243,13 +217,6 @@
   document.querySelectorAll("[data-link]").forEach(a => {
     const url = LINKS[a.dataset.link];
     if (url) a.href = url; else a.remove();
-  });
-  const disc = document.getElementById("disc");
-  document.getElementById("discBtn").onclick = () => disc.showModal();
-  document.getElementById("discClose").onclick = () => disc.close();
-  disc.addEventListener("click", e => {
-    const r = disc.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) disc.close();
   });
   // ==== Язык: по умолчанию русский ====
   const KY = {
@@ -274,20 +241,13 @@
       "pPrint": "басып чыгаруу, 1 барак",
       "pCopy": "көчүрмө",
       "pScan": "документти скандоо",
-      "dB": "Динамикалык арзандатуу",
-      "dS": "−20%га чейин · кененирээк ›",
       "note": "Азырынча ак-кара гана басып чыгарабыз. QR (ELQR) аркылуу төлөм — каалаган банктан, комиссиясыз.",
       "pl1": "Холл · корпус ачык турганда иштейбиз",
       "pl2n": "И. Раззаков атындагы КМТУ (Политех)",
       "pl2": "1-корпус, холл · корпус ачык турганда",
       "open2gis": "2ГИСте ачуу",
       "knuN": "КУУ — жакында",
-      "knu": "Ачылышын өткөрүп жибербөө үчүн Instagramды карап тур",
-      "dIntro": "Арзандатуу буйрутмадагы барактардын санына жараша болот:",
-      "t1": "10 баракка чейин",
-      "t2": "20 баракка чейин",
-      "t3": "30 баракка чейин",
-      "dAuto": "Арзандатуу төлөп жатканда автоматтык түрдө эсептелет."
+      "knu": "Ачылышын өткөрүп жибербөө үчүн Instagramды карап тур"
   };
   const EN = {
       "chip": "Print · scan · copy",
@@ -311,20 +271,13 @@
       "pPrint": "print, 1 page",
       "pCopy": "photocopy",
       "pScan": "document scan",
-      "dB": "Dynamic discount",
-      "dS": "up to −20% · details ›",
       "note": "Black-and-white printing only for now. Pay by QR (ELQR) from any bank, no fees.",
       "pl1": "Main hall · open while the building is open",
       "pl2n": "KSTU (Polytech) named after I. Razzakov",
       "pl2": "Building 1, hall · open while the building is open",
       "open2gis": "Open in 2GIS",
       "knuN": "KNU — coming soon",
-      "knu": "Follow us on Instagram so you don't miss the opening",
-      "dIntro": "The discount depends on the number of pages in your order:",
-      "t1": "up to 10 pages",
-      "t2": "up to 20 pages",
-      "t3": "up to 30 pages",
-      "dAuto": "The discount is applied automatically at checkout."
+      "knu": "Follow us on Instagram so you don't miss the opening"
   };
   const DICT = { ky: KY, en: EN };
   const META = {
@@ -342,7 +295,6 @@
     });
     document.documentElement.lang = lang;
     document.title = META[lang].title;
-    document.getElementById("discClose").setAttribute("aria-label", META[lang].close);
     langBox.dataset.active = lang;
     langBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   }
@@ -350,6 +302,5 @@
 
   if (SHOW_KNU_SOON) document.querySelector("[data-soon]").hidden = false;
 </script>
-<script src="hint.js"></script>
 </body>
 </html>
