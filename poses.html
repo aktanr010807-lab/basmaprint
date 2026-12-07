@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Барсик — позы · BASMA PRINT</title>
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#2340ff;--navy:#0b1f4b;--yellow:#ffc83d;--orange:#ff5a3c;--cream:#fff6e8;--ink:#111}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  header{background:var(--blue);color:#fff;padding:22px 20px 28px}
+  .top{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:10px;font:800 14px Unbounded,sans-serif;letter-spacing:.06em}
+  .top img{width:28px}.top a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
+  .top .back{margin-left:auto;font:700 13px Manrope,sans-serif;letter-spacing:0;opacity:.85}
+  h1{max-width:1120px;margin:26px auto 6px;font:900 clamp(30px,6vw,52px)/1.05 Unbounded,sans-serif}
+  .lead{max-width:1120px;margin:0 auto;font-weight:600;opacity:.85;line-height:1.45}
+  main{max-width:1120px;margin:0 auto;padding:28px 16px 48px;display:grid;gap:20px;grid-template-columns:1fr}
+  @media (min-width:720px){main{grid-template-columns:1fr 1fr;padding:36px 24px 56px}}
+  @media (min-width:1060px){main{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:2.5px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column}
+  .stage{position:relative;height:300px;background:var(--blue);overflow:hidden}
+  .stage::before{content:"";position:absolute;left:50%;top:56%;width:200px;height:200px;border-radius:50%;background:var(--orange);transform:translate(-50%,-50%);opacity:.95}
+  .stage img{position:absolute;height:auto;filter:drop-shadow(0 6px 10px rgba(11,31,75,.3))}
+  /* edge = the side the pose hides behind */
+  .e-right img{right:0;bottom:0;height:96%;width:auto}
+  .e-left img{left:0;bottom:0;height:96%;width:auto}
+  .e-top img{top:0;left:50%;transform:translateX(-50%);height:92%;width:auto}
+  .e-bottom img{bottom:0;left:50%;transform:translateX(-50%);width:84%}
+  .e-free img{bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto}
+  .rail{position:absolute;background:var(--navy)}
+  .e-right .rail{right:0;top:0;bottom:0;width:10px}
+  .e-left .rail{left:0;top:0;bottom:0;width:10px}
+  .e-top .rail{left:0;right:0;top:0;height:10px}
+  .e-bottom .rail{left:0;right:0;bottom:0;height:10px}
+  .bubble{position:absolute;z-index:2;background:#fff;border:2.5px solid var(--navy);border-radius:18px;padding:8px 13px;
+    font:800 13px/1.2 Manrope,sans-serif;white-space:nowrap;box-shadow:0 4px 0 var(--navy)}
+  .sign{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;
+    font:900 clamp(13px,1.6vw,17px)/1.1 Unbounded,sans-serif;color:var(--navy);padding:4px}
+  .info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .num{font:900 12px Unbounded,sans-serif;color:var(--blue);letter-spacing:.08em}
+  .info h2{font:900 19px/1.15 Unbounded,sans-serif}
+  .info p{font-size:14px;line-height:1.45;font-weight:600;opacity:.75}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .tag{font:800 11px Manrope,sans-serif;padding:5px 10px;border-radius:999px;background:var(--cream);border:1.5px solid var(--ink)}
+  .tag.on{background:var(--yellow)}
+  footer{text-align:center;padding:0 16px 40px;font-size:13px;font-weight:600;opacity:.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a href="./"><img src="icon-white.png" alt="">BASMA PRINT</a><a class="back" href="./">← на сайт</a></div>
+  <h1>Позы Барсика</h1>
+  <p class="lead">Шесть готовых поз для сайта и экрана аппарата. Тёмно-синяя полоса показывает край, за которым он прячется; облачка и надписи — пример текста, который ставится кодом.</p>
+</header>
+
+<main>
+  <article class="card">
+    <div class="stage e-right"><img src="barsik/pose1.webp" alt="Барсик выглядывает справа" loading="lazy"><span class="rail"></span>
+      <span class="bubble" style="left:14px;top:46px">Могу подсказать!</span></div>
+    <div class="info"><span class="num">ПОЗА 1</span><h2>Выглядывает справа</h2>
+      <p>Держится за правый край экрана, весёлый и любопытный. Уже стоит на сайте как подсказка.</p>
+      <div class="tags"><span class="tag on">на сайте</span><span class="tag">компьютер</span><span class="tag">подсказки</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="stage e-top"><img src="barsik/pose2.webp" alt="Барсик свисает сверху" loading="lazy"><span class="rail"></span>
+      <span class="bubble" style="right:12px;bottom:30px">Цены тут!</span></div>
+    <div class="info"><span class="num">ПОЗА 2</span><h2>Свисает сверху</h2>
+      <p>Висит вниз головой, держась за верхний край. Подходит над блоком «Цены» или над акцией.</p>
+      <div class="tags"><span class="tag">компьютер</span><span class="tag">телефон</span><span class="tag">акции</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="stage e-bottom"><img src="barsik/pose3.webp" alt="Барсик выглядывает снизу" loading="lazy"><span class="rail"></span>
+      <span class="bubble" style="left:50%;top:22px;transform:translateX(-50%)">Распечатаем?</span></div>
+    <div class="info"><span class="num">ПОЗА 3</span><h2>Выглядывает снизу</h2>
+      <p>Видны уши, глаза и лапы. Лучший вариант для телефона: прилипает к нижнему краю и не закрывает кнопки.</p>
+      <div class="tags"><span class="tag">телефон</span><span class="tag">подсказки</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="stage e-left"><img src="barsik/pose4.webp" alt="Хитрый Барсик выглядывает слева" loading="lazy"><span class="rail"></span>
+      <span class="bubble" style="right:14px;top:46px">Есть скидка 😏</span></div>
+    <div class="info"><span class="num">ПОЗА 4</span><h2>Хитрый слева</h2>
+      <p>Прищур и ухмылка, держится за левый край. Для секретов, скидок и пасхалок.</p>
+      <div class="tags"><span class="tag">компьютер</span><span class="tag">акции</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="stage e-free"><img src="barsik/pose5.webp" alt="Барсик держит табличку" loading="lazy">
+      <span class="sign" id="sign5">−20%<br>на курсовые</span></div>
+    <div class="info"><span class="num">ПОЗА 5</span><h2>Держит табличку</h2>
+      <p>Табличка пустая — текст на ней ставится кодом, поэтому меняется за секунду: акции, новости, время работы.</p>
+      <div class="tags"><span class="tag">компьютер</span><span class="tag">телефон</span><span class="tag">экран аппарата</span></div></div>
+  </article>
+
+  <article class="card">
+    <div class="stage e-free"><img src="barsik/pose6.webp" alt="Барсик указывает лапой" loading="lazy">
+      <span class="bubble" style="left:12px;top:24px">← Жми сюда</span></div>
+    <div class="info"><span class="num">ПОЗА 6</span><h2>Указывает лапой</h2>
+      <p>Радостно показывает лапой. Ставится рядом с главной кнопкой «Собрать и распечатать работу».</p>
+      <div class="tags"><span class="tag">компьютер</span><span class="tag">телефон</span><span class="tag">кнопки</span></div></div>
+  </article>
+</main>
+
+<footer>Служебная страница · не видна в поиске</footer>
+
+<script>
+  // табличка позы 5: подгоняем текст под белую часть картинки (≈ верхние 36%)
+  const img5 = document.querySelector('img[src="barsik/pose5.webp"]'), s5 = document.getElementById('sign5');
+  function placeSign(){
+    const st = img5.parentElement.getBoundingClientRect(), r = img5.getBoundingClientRect();
+    s5.style.left = (r.left - st.left + r.width * .05) + 'px';
+    s5.style.width = (r.width * .9) + 'px';
+    s5.style.top = (r.top - st.top + r.height * .02) + 'px';
+    s5.style.height = (r.height * .33) + 'px';
+  }
+  img5.complete ? placeSign() : img5.addEventListener('load', placeSign);
+  addEventListener('resize', placeSign);
+</script>
+</body>
+</html>
