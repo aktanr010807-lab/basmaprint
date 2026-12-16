@@ -132,6 +132,14 @@
     .prices{grid-template-columns:1fr 1fr}
     footer{padding:36px var(--pad) 44px}
   }
+
+  /* WhatsApp chooser */
+  .wa-dlg{border:2.5px solid var(--ink);border-radius:var(--r);padding:22px 18px 18px;width:min(92vw,380px);margin:auto;background:var(--cream);box-shadow:0 6px 0 var(--ink);color:var(--ink)}
+  .wa-dlg::backdrop{background:rgba(11,31,75,.6)}
+  .wa-dlg h2{font-size:19px;font-weight:800;margin:0 28px 14px 0;line-height:1.25}
+  .wa-dlg .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--ink)}
+  .wa-dlg .btn{margin-top:10px}
+  .wa-dlg .btn .ic svg{width:22px;height:22px;fill:#fff}
 </style>
 </head>
 <body>
@@ -173,7 +181,7 @@
       <a class="btn" href="https://t.me/basmaprint_kg" target="_blank" rel="noopener">
         <span class="ic tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663 5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></svg></span><span data-i18n="bTg">Поддержка в Telegram<small>Не печатает? Не прошла оплата? Пиши</small></span><span class="go">›</span>
       </a>
-      <a class="btn" href="https://wa.me/996707113115" target="_blank" rel="noopener">
+      <a class="btn" href="https://wa.me/996707113115" id="waOpen" role="button">
         <span class="ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span><span data-i18n="bWa">Поддержка в WhatsApp<small>+996 707 113 115<br>+996 701 113 115</small></span><span class="go">›</span>
       </a>
       <a class="btn" href="https://instagram.com/basmaprint.kg" target="_blank" rel="noopener">
@@ -206,6 +214,12 @@
   <footer><img src="logo.png" alt="BASMA PRINT">© BASMA PRINT · Бишкек</footer>
 </div>
 
+<dialog class="wa-dlg" id="waDlg" aria-labelledby="waT">
+  <button class="x" type="button" aria-label="Close" id="waX">×</button>
+  <h2 id="waT" data-i18n="waTitle">Выберите номер для WhatsApp</h2>
+  <a class="btn" href="https://wa.me/996707113115" target="_blank" rel="noopener"><span class="ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span><span>+996 707 113 115</span><span class="go">›</span></a>
+  <a class="btn" href="https://wa.me/996701113115" target="_blank" rel="noopener"><span class="ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span><span>+996 701 113 115</span><span class="go">›</span></a>
+</dialog>
 <script>
   // ==== Настройки: вставьте ссылки, и кнопки появятся сами ====
   const LINKS = {
@@ -236,6 +250,7 @@
       "bBot": "Telegram-бот<small>@AlaTooPrintKioskBot — Telegram аркылуу басып чыгаруу</small>",
       "bTg": "Telegram аркылуу колдоо<small>Басып чыгарбай жатабы? Төлөм өтпөй калдыбы? Жаз</small>",
       "bWa": "WhatsApp аркылуу колдоо<small>+996 707 113 115<br>+996 701 113 115</small>",
+      "waTitle": "WhatsApp үчүн номерди тандаңыз",
       "bIg": "Instagram<small>Нускамалар, мемдер жана Барсик</small>",
       "bTh": "Threads<small>@basmaprint.kg</small>",
       "pPrint": "басып чыгаруу, 1 барак",
@@ -266,6 +281,7 @@
       "bBot": "Telegram bot<small>@AlaTooPrintKioskBot — print via Telegram</small>",
       "bTg": "Support on Telegram<small>Not printing? Payment failed? Message us</small>",
       "bWa": "Support on WhatsApp<small>+996 707 113 115<br>+996 701 113 115</small>",
+      "waTitle": "Choose a WhatsApp number",
       "bIg": "Instagram<small>How-tos, memes and Barsik</small>",
       "bTh": "Threads<small>@basmaprint.kg</small>",
       "pPrint": "print, 1 page",
@@ -299,6 +315,12 @@
     langBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   }
   langBox.querySelectorAll("button").forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+
+  const waDlg = document.getElementById("waDlg");
+  document.getElementById("waOpen").addEventListener("click", e => { e.preventDefault(); waDlg.showModal(); });
+  document.getElementById("waX").onclick = () => waDlg.close();
+  waDlg.addEventListener("click", e => { if (e.target === waDlg) waDlg.close(); });
 
   if (SHOW_KNU_SOON) document.querySelector("[data-soon]").hidden = false;
 </script>
